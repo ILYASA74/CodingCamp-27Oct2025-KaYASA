@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js"></script>
+    
+</head>
+<body>
+    <!-- 
+      ===============================================================
+      BAGIAN 1: HTML (KERANGKA)
+      Ini adalah "tulang" atau kerangka dari aplikasi kita.
+      Kita memberi "nama julukan" (class) agar bisa dipanggil oleh CSS dan JS.
+      ===============================================================
+    -->
+    <div class="todo-container">
+
+        <h2>Todo List</h2>
+
+        <!-- Form untuk menambah tugas baru -->
+        <form id="todo-form">
+            <input type="text" id="task-input" placeholder="Add a todo...">
+            <input type="date" id="date-input">
+            <button type="submit" class="btn-add">+</button>
+        </form>
+
+        <!-- Tombol "FILTER" dan "DELETE ALL" -->
+        <section class="todo-controls">
+            <button class="btn-filter">FILTER</button>
+            <button id="delete-all-btn" class="btn-delete-all">DELETE ALL</button>
+        </section>
+
+        <!-- Wadah untuk daftar tugas -->
+        <section class="todo-list-container">
+            
+            <!-- Header dari tabel daftar tugas -->
+            <section class="list-header">
+                <span>TASK</span>
+                <span>DUE DATE</span>
+                <span>STATUS</span>
+                <span>ACTIONS</span>
+            </section>
+
+            <!-- 
+              Tempat di mana JS akan menaruh tugas-tugas baru
+              Awalnya kosong
+            -->
+            <section id="task-list"></section>
+
+            <!-- Pesan yang muncul jika daftar tugas kosong -->
+            <section id="empty-message" class="empty-message">
+                <p>No task found</p>
+            </section>
+
+        </section>
+    </div>
+
+</body>
+</html>

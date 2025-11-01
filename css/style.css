@@ -1,0 +1,178 @@
+
+      /* ===============================================================
+      BAGIAN 2: CSS (DESAIN)
+      Semua kode di dalam <style>...</style> ini adalah CSS.
+      CSS bertugas untuk "mendandani" kerangka HTML kita.
+      =============================================================== */
+
+        /* Mengatur font dasar dan latar belakang seluruh halaman */
+        body {
+            font-family: Arial, sans-serif; /* Jenis huruf */
+            background-color: #f0f2f7; /* Warna latar abu-abu muda */
+            display: flex; /* Menggunakan Flexbox */
+            justify-content: center; /* Menaruh konten di tengah (horizontal) */
+            align-items: center; /* Menaruh konten di tengah (vertikal) */
+            min-height: 100vh; /* Tinggi minimal 100% dari layar */
+            padding: 20px;
+            box-sizing: border-box; /* Agar padding tidak merusak layout */
+        }
+
+        /* Ini adalah "kotak" utama yang membungkus semuanya */
+        .todo-container {
+            width: 100%;
+            max-width: 700px; /* Lebar maksimum kotak */
+            background-color: #dfe3f0; /* Warna kotak (abu-abu kebiruan) */
+            padding: 30px;
+            border-radius: 15px; /* Membuat sudut melengkung */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Bayangan halus */
+        }
+
+        /* Judul "Todo List" */
+        .todo-container h2 {
+            text-align: center; /* Membuat teks ke tengah */
+            color: #0d1a52; /* Warna teks biru tua */
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* * Form untuk menambah tugas
+         * Kita pakai 'display: flex' agar input-nya berjejer ke samping
+        */
+        #todo-form {
+            display: flex;
+            gap: 10px; /* Jarak antar input dan tombol */
+            margin-bottom: 20px;
+        }
+
+        /* * Mengatur semua input (teks dan tanggal) 
+         * 'flex-grow: 1' membuat input mengisi ruang kosong yang tersedia
+        */
+        #todo-form input[type="text"],
+        #todo-form input[type="date"] {
+            flex-grow: 1; /* Ini kunci agar input-nya memanjang */
+            padding: 12px;
+            border: 1px solid #c0c8e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* Mengatur tombol "+" */
+        .btn-add {
+            background-color: #5a67d8; /* Warna tombol biru */
+            color: white;
+            border: none;
+            padding: 0 18px;
+            border-radius: 8px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer; /* Mengubah kursor jadi tangan saat disentuh */
+            transition: background-color 0.3s; /* Efek transisi halus */
+        }
+
+        .btn-add:hover {
+            background-color: #434190; /* Warna saat kursor di atasnya */
+        }
+
+        /* * Kotak untuk tombol "FILTER" dan "DELETE ALL"
+         * Kita pakai Flexbox lagi agar bersebelahan
+        */
+        .todo-controls {
+            display: flex;
+            justify-content: space-between; /* Menaruh 1 di kiri, 1 di kanan */
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* Tombol "FILTER" */
+        .btn-filter {
+            background-color: #f0f2f7;
+            color: #444;
+            border: 1px solid #c0c8e0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Tombol "DELETE ALL" */
+        .btn-delete-all {
+            background-color: #5a67d8;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-delete-all:hover {
+            background-color: #434190;
+        }
+
+        /* Kotak yang berisi daftar tugas */
+        .todo-list-container {
+            background-color: #f0f2f7; /* Latar belakang lebih terang */
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        /* * Header dari daftar tugas (TASK, DUE DATE, ...)
+         * Kita pakai 'display: grid' agar bisa membaginya jadi 4 kolom
+        */
+        .list-header {
+            display: grid;
+            /* Membagi jadi 4 kolom: 
+               2fr (Task) - 1fr (Date) - 1fr (Status) - 1fr (Actions)
+               'fr' adalah "fraction" (bagian). Task dapat 2 bagian.
+            */
+            grid-template-columns: 2fr 1.5fr 1fr 1fr;
+            gap: 10px;
+            color: #0d1a52;
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c0c8e0;
+            font-size: 0.9rem;
+        }
+
+        /* Pesan "No task found" */
+        .empty-message {
+            text-align: center;
+            padding: 40px 0;
+            color: #555;
+            font-style: italic;
+        }
+        /* 'hidden' adalah class yang akan kita pakai di JS untuk menyembunyikan elemen */
+        .hidden {
+            display: none;
+        }
+
+        /* * Ini adalah gaya untuk SETIAP TUGAS yang kita tambahkan
+         * Kita pakai 'grid' lagi agar sejajar dengan header-nya
+        */
+        .task-item {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #c0c8e0;
+        }
+
+        /* Ini adalah class yang akan kita tambahkan saat tugas selesai */
+        .task-item.completed span:first-child {
+            text-decoration: line-through; /* Teks dicoret */
+            color: #888;
+        }
+
+        /* Mengatur tombol-tombol kecil (Status & Delete) */
+        .task-item .actions button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+
+        .btn-toggle-status { color: #5a67d8; } /* Tombol status (centang) */
+        .btn-delete-task { color: #d9534f; } /* Tombol hapus (X) */
